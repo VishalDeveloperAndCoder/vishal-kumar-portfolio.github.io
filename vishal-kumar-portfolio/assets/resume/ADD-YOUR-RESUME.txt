@@ -1,0 +1,1 @@
+Add your genuine PDF here as Vishal-Kumar-Resume.pdf, then set resumeAvailable: true in js/config.js. No fabricated resume has been included.
