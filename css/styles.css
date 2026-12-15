@@ -4,3 +4,63 @@ html:not(.js) .theme-toggle,html:not(.js) .filterbar{display:none}.btn:disabled{
 h1,h2,h3{overflow-wrap:anywhere}
 .project-card[data-category=personal] .project-label .status-dot{background:var(--purple)}
 html:not(.js) [data-resume],html:not(.js) #copy-email{display:none}
+
+/* Profile portrait correction: keep the face and profile details unobstructed.
+   Specificity intentionally exceeds the original responsive rules. */
+.hero .hero-visual {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  height: auto;
+  min-height: 0;
+  padding: 38px 0 12px;
+}
+
+.hero .hero-visual .profile-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  object-position: center top;
+}
+
+.hero .hero-visual .photo-tag {
+  position: static;
+  display: block;
+  width: fit-content;
+  max-width: calc(100% - 20px);
+  margin: 8px 10px;
+}
+
+.hero .hero-visual .profile-details > div:first-child {
+  min-width: 0;
+}
+
+.hero .hero-visual .experience-badge {
+  flex-shrink: 0;
+}
+
+.hero .hero-visual .floating-code {
+  position: relative;
+  inset: auto;
+  align-self: flex-end;
+  width: fit-content;
+  max-width: min(255px, 100%);
+  transform: rotate(1deg);
+  margin: 0;
+}
+
+@media (max-width: 900px) {
+  .hero .hero-visual {
+    gap: 14px;
+    padding: 30px 0 8px;
+  }
+
+  .hero .hero-visual .floating-code {
+    align-self: center;
+    transform: none;
+  }
+}
